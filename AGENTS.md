@@ -20,35 +20,41 @@ Mandatory architectural, engineering, formatting, container delivery, release, a
 ### Core Architectural Invariants
 
 1. **Strict Acyclic Layer Boundaries**:
-  - Dependency flow is strictly one-way: `hyperlane_resources` -> `hyperlane_config` -> `hyperlane_plugin` -> `hyperlane_application` -> `hyperlane_bootstrap` -> `hyperlane-quick-start`.
-  - `hyperlane_config` must remain pure static configuration; never add database pools, network clients, or route handlers to `config/`.
-  - `hyperlane_plugin` must remain HTTP-route-agnostic infrastructure; never add controllers or views to `plugin/`.
-  - `hyperlane_resources` must never commit production secrets, credentials, or generated build outputs.
+
+- Dependency flow is strictly one-way: `hyperlane_resources` -> `hyperlane_config` -> `hyperlane_plugin` -> `hyperlane_application` -> `hyperlane_bootstrap` -> `hyperlane-quick-start`.
+- `hyperlane_config` must remain pure static configuration; never add database pools, network clients, or route handlers to `config/`.
+- `hyperlane_plugin` must remain HTTP-route-agnostic infrastructure; never add controllers or views to `plugin/`.
+- `hyperlane_resources` must never commit production secrets, credentials, or generated build outputs.
 
 2. **`hyperlane` Wire & `ServerHook` Contracts**:
-  - Register routes, request/response middlewares, task-panic hooks, and request-error hooks synchronously via Hyperlane's attribute/inventory mechanism (`#[hyperlane(server: Server)]` + `#[import(hyperlane_application)]`).
-  - Propagate or explicitly log errors from `server.run().await`; wire `ShutdownPlugin::set(server_hook.get_shutdown_hook())` before awaiting `server_hook.wait().await`.
-  - Keep `#[prologue_macros]` / `#[epilogue_macros]` hook semantics consistent with `hyperlane-core` (`Status::Continue` vs `Status::Reject` and HEAD-aware response serialization).
+
+- Register routes, request/response middlewares, task-panic hooks, and request-error hooks synchronously via Hyperlane's attribute/inventory mechanism (`#[hyperlane(server: Server)]` + `#[import(hyperlane_application)]`).
+- Propagate or explicitly log errors from `server.run().await`; wire `ShutdownPlugin::set(server_hook.get_shutdown_hook())` before awaiting `server_hook.wait().await`.
+- Keep `#[prologue_macros]` / `#[epilogue_macros]` hook semantics consistent with `hyperlane-core` (`Status::Continue` vs `Status::Reject` and HEAD-aware response serialization).
 
 3. **Clean Repository Hygiene**:
-  - Never commit generated runtime artifacts: `data/`, `*.log`, `*.pid`, `dist/`, `target/`, `.codegraph/`, or untracked `resources/static/` build outputs.
+
+- Never commit generated runtime artifacts: `data/`, `*.log`, `*.pid`, `dist/`, `target/`, `.codegraph/`, or untracked `resources/static/` build outputs.
 
 ---
 
 ## 2. Engineering, Rust & Unified Formatting Standards
 
 1. **Rust Standards (Highest Priority)**: Follow `~/.agents/skills/rust-standards/SKILL.md` without exception:
-  - Pure 9-keyword module filenames (`mod.rs`, `const.rs`, `enum.rs`, `struct.rs`, `trait.rs`, `impl.rs`, `fn.rs`, `type.rs`, `static.rs`).
-  - Three-section `mod.rs` with zero comments; centralized imports in crate roots (`lib.rs`, `main.rs`, `tests/mod.rs`) and `use super::*;` in submodules.
-  - Explicit type annotations on every `let` binding and closure parameter; generic bounds in `where` clauses; zero `#[allow(...)]`; zero `use ... as ...`; zero `.unwrap()`/`.expect()`/`panic!()` in production code; zero comments in `tests/` or `*.toml`.
-  - Strict `[workspace.dependencies]` and `[dependencies]` ordering (workspace crates first, blank line, third-party sorted by name length then lexicographically; verified with `verify_dep_order.py`).
+
+- Pure 9-keyword module filenames (`mod.rs`, `const.rs`, `enum.rs`, `struct.rs`, `trait.rs`, `impl.rs`, `fn.rs`, `type.rs`, `static.rs`).
+- Three-section `mod.rs` with zero comments; centralized imports in crate roots (`lib.rs`, `main.rs`, `tests/mod.rs`) and `use super::*;` in submodules.
+- Explicit type annotations on every `let` binding and closure parameter; generic bounds in `where` clauses; zero `#[allow(...)]`; zero `use ... as ...`; zero `.unwrap()`/`.expect()`/`panic!()` in production code; zero comments in `tests/` or `*.toml`.
+- Strict `[workspace.dependencies]` and `[dependencies]` ordering (workspace crates first, blank line, third-party sorted by name length then lexicographically; verified with `verify_dep_order.py`).
 
 2. **Unified Formatting (`crate fmt`)**:
-  - Format Markdown, YAML, JSON, TOML, and Rust files with `crate fmt` (aligned with VS Code Prettier `tabWidth: 2`, `singleQuote: true`, `printWidth: 80`, `proseWrap: "preserve"`, `endOfLine: "lf"`) and confirm zero diff with `crate fmt --check` and `cargo fmt --all -- --check`.
+
+- Format Markdown, YAML, JSON, TOML, and Rust files with `crate fmt` (aligned with VS Code Prettier `tabWidth: 2`, `singleQuote: true`, `printWidth: 80`, `proseWrap: "preserve"`, `endOfLine: "lf"`) and confirm zero diff with `crate fmt --check` and `cargo fmt --all -- --check`.
 
 3. **Commit & PR Hygiene**:
-  - All code, comments, commit messages, PR titles/bodies, docs, and skills must be pure English and pass `~/.agents/skills/git-standards/scripts/verify_english_only.py`.
-  - Never bypass `~/.git-hooks/pre-commit` (`--no-verify` is forbidden).
+
+- All code, comments, commit messages, PR titles/bodies, docs, and skills must be pure English and pass `~/.agents/skills/git-standards/scripts/verify_english_only.py`.
+- Never bypass `~/.git-hooks/pre-commit` (`--no-verify` is forbidden).
 
 ---
 
