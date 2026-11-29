@@ -1,6 +1,6 @@
 [package]
 name = "hyperlane-quick-start"
-version = "23.7.1"
+version = "24.0.0"
 readme = "README.md"
 edition = "2024"
 authors = ["root@devhub.vip"]
@@ -25,11 +25,11 @@ resolver = "3"
 members = ["application", "bootstrap", "config", "plugin", "resources"]
 
 [workspace.dependencies]
-hyperlane_config = { path = "config", version = "23.7.1" }
-hyperlane_plugin = { path = "plugin", version = "23.7.1" }
-hyperlane_bootstrap = { path = "bootstrap", version = "23.7.1" }
-hyperlane_resources = { path = "resources", version = "23.7.1" }
-hyperlane_application = { path = "application", version = "23.7.1" }
+hyperlane_config = { path = "config", version = "24.0.0" }
+hyperlane_plugin = { path = "plugin", version = "24.0.0" }
+hyperlane_bootstrap = { path = "bootstrap", version = "24.0.0" }
+hyperlane_resources = { path = "resources", version = "24.0.0" }
+hyperlane_application = { path = "application", version = "24.0.0" }
 
 log = "0.4.35"
 redis = "1.8.2"
@@ -40,15 +40,15 @@ dotenvy = "0.15.7"
 tracing = "0.1.44"
 num_cpus = "1.17.0"
 tempfile = "3.27.0"
-hyperlane = "22.14.1"
+hyperlane = "23.2.0"
 serde_with = "3.25.0"
 serde_yaml = "0.9.34"
-color-output = "10.11.0"
+color-output = "11.0.0"
+lombok-macros = "11.0.0"
 file-operation = "10.3.0"
 hyperlane-time = "0.7.46"
-lombok-macros = "10.11.0"
 server-manager = "10.3.0"
-instrument-level = "10.11.0"
+instrument-level = "11.0.0"
 uuid = { version = "1.29.3", features = ["v4"] }
 serde = { version = "1.0.229", features = ["derive"] }
 

@@ -103,7 +103,7 @@ jobs:
         uses: actions/cache@v3
         with:
           path: ~/.cargo/bin/crate
-          key: crate-cli-10.11.0-${{ runner.os }}
+          key: crate-cli-11.0.0-${{ runner.os }}
       - name: Install crate-cli
         if: steps.cache_crate_cli.outputs.cache-hit != 'true'
         run: |
@@ -118,7 +118,7 @@ jobs:
         uses: actions/cache@v3
         with:
           path: ~/.cargo/bin/hyperlane
-          key: hyperlane-cli-22.14.1-${{ runner.os }}
+          key: hyperlane-cli-23.2.0-${{ runner.os }}
       - name: Install hyperlane-cli
         if: steps.cache_hyperlane_cli.outputs.cache-hit != 'true'
         run: |
@@ -247,7 +247,7 @@ jobs:
         uses: actions/cache@v3
         with:
           path: ~/.cargo/bin/crate
-          key: crate-cli-10.11.0-${{ runner.os }}
+          key: crate-cli-11.0.0-${{ runner.os }}
       - name: Install crate-cli
         if: steps.cache_crate_cli.outputs.cache-hit != 'true'
         run: |
@@ -262,7 +262,7 @@ jobs:
         uses: actions/cache@v3
         with:
           path: ~/.cargo/bin/hyperlane
-          key: hyperlane-cli-22.14.1-${{ runner.os }}
+          key: hyperlane-cli-23.2.0-${{ runner.os }}
       - name: Install hyperlane-cli
         if: steps.cache_hyperlane_cli.outputs.cache-hit != 'true'
         run: |

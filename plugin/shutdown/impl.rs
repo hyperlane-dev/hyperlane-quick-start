@@ -2,7 +2,7 @@ use super::*;
 
 /// Implementation of `GetOrInit` for `ShutdownPlugin`, providing lazy initialization of the shutdown hook handler.
 impl GetOrInit for ShutdownPlugin {
-    type Instance = ServerControlHookHandler<()>;
+    type Instance = Arc<dyn FutureFn<()>>;
 
     /// Lazily initializes and returns a static reference to the global shutdown hook handler.
     ///
@@ -20,9 +20,9 @@ impl ShutdownPlugin {
     ///
     /// # Returns
     ///
-    /// - `ServerControlHookHandler<()>` - The default shutdown hook handler.
+    /// - `Arc<dyn FutureFn<()>>` - The default shutdown hook handler.
     #[instrument_trace]
-    pub fn get_init() -> ServerControlHookHandler<()> {
+    pub fn get_init() -> Arc<dyn FutureFn<()>> {
         Arc::new(|| {
             Box::pin(async {
                 warn!("Not set shutdown, using default");
@@ -34,9 +34,9 @@ impl ShutdownPlugin {
     ///
     /// # Arguments
     ///
-    /// - `&ServerControlHookHandler<()>` - The shutdown hook handler to set.
+    /// - `&Arc<dyn FutureFn<()>>` - The shutdown hook handler to set.
     #[instrument_trace]
-    pub fn set(shutdown: &ServerControlHookHandler<()>) {
+    pub fn set(shutdown: &Arc<dyn FutureFn<()>>) {
         drop(SHUTDOWN.set(shutdown.clone()));
     }
 }
