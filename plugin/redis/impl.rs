@@ -21,7 +21,7 @@ impl DatabaseConnectionPlugin for RedisPlugin {
 
     type AutoCreation = RedisAutoCreation;
 
-    type Connection = ArcRwLock<Connection>;
+    type Connection = Arc<RwLock<Connection>>;
 
     type ConnectionCache = RwLock<RedisConnectionMap>;
 
@@ -200,7 +200,7 @@ impl DatabaseConnectionPlugin for RedisPlugin {
         }
         connections.remove(instance_name_str);
         drop(connections);
-        let new_connection: Result<ArcRwLock<Connection>, String> =
+        let new_connection: Result<Arc<RwLock<Connection>>, String> =
             Self::connection_db(instance_name_str, schema).await;
         let mut connections: RwLockWriteGuard<'_, RedisConnectionMap> =
             Self::get_or_init().write().await;

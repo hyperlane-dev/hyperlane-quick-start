@@ -13,7 +13,7 @@ impl BootstrapAsyncInit for DbBootstrap {
             MySqlPlugin::connection_db(DEFAULT_MYSQL_INSTANCE_NAME, None).await;
         let _: Result<DatabaseConnection, String> =
             PostgreSqlPlugin::connection_db(DEFAULT_POSTGRESQL_INSTANCE_NAME, None).await;
-        let _: Result<ArcRwLock<Connection>, String> =
+        let _: Result<Arc<RwLock<Connection>>, String> =
             RedisPlugin::connection_db(DEFAULT_REDIS_INSTANCE_NAME, None).await;
         match DatabasePlugin::initialize_auto_creation().await {
             Ok(_) => {

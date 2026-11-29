@@ -10,4 +10,6 @@ pub mod framework;
 
 use common::*;
 
-use {hyperlane::*, log::*, lombok_macros::*};
+use std::sync::Arc;
+
+use {hyperlane::tokio::sync::RwLock, hyperlane::*, log::*, lombok_macros::*};
