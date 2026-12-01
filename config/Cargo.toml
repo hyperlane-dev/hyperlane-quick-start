@@ -1,6 +1,6 @@
 [package]
 name = "hyperlane_config"
-version = "24.0.0"
+version = "24.1.0"
 readme = "README.md"
 edition = "2024"
 authors = ["root@devhub.vip"]
