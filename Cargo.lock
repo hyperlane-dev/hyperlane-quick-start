@@ -3,16 +3,10 @@
 version = 4
 
 [[package]]
-name = "adler2"
-version = "2.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
-
-[[package]]
 name = "ahash"
-version = "0.8.15"
+version = "0.8.16"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3019c0b8d883a8a17df3129e417ef463c087807d245e8881a31d583dee1c0519"
+checksum = "df3ca8d1551af9c10613a1d38022524dc2ea76206f87b36e9d273bbe8e3e8d05"
 dependencies = [
  "cfg-if",
  "const-random",
@@ -485,11 +479,11 @@ checksum = "0c9ea0ac24bc397ab3c98583a3c9ba74fa56b09a4449bbe172b9b1ddb016027a"
 
 [[package]]
 name = "color-output"
-version = "11.2.0"
+version = "11.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a71c7885858aeb64ba3103ac796e1ef6b0e1b9af42369074f795adede72fd06e"
+checksum = "b1a971638e7625999223fb50f621b1d6370cb266edf18bede516b87061daa6c0"
 dependencies = [
- "lombok-macros 11.2.0",
+ "lombok-macros 11.3.0",
  "system-time",
 ]
 
@@ -553,15 +547,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "217698eaf96b4a3f0bc4f3662aaa55bdf913cd54d7204591faa790070c6d0853"
 
 [[package]]
-name = "crc32fast"
-version = "1.5.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fd9ae8fcb3ea71b0b26338b4ffb13006bb175de8fd07921089a906ce7e5e6945"
-dependencies = [
- "cfg-if",
-]
-
-[[package]]
 name = "crossbeam-queue"
 version = "0.3.14"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -593,9 +578,9 @@ dependencies = [
 
 [[package]]
 name = "ctutils"
-version = "0.4.8"
+version = "0.4.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "261af4dc7a06ea8a527a8717d8cbba3417530d6ea14e1edb3de6b67806be474f"
+checksum = "46e5308b8efe0682b61acf9a49226e64aadfad52dfe9d6e21566550b0bc3ae13"
 dependencies = [
  "cmov",
 ]
@@ -816,8 +801,6 @@ version = "1.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "626d4928326b646e70f65ed36fc7cf9f206bdb68a0019ee7c6b4709da4e084c4"
 dependencies = [
- "crc32fast",
- "miniz_oxide",
  "zlib-rs",
 ]
 
@@ -1118,9 +1101,9 @@ dependencies = [
 
 [[package]]
 name = "http-compress"
-version = "23.4.1"
+version = "23.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "82a4a492cec0ffbe0033451c078ea3edcde4b1dee8665ac58496135f7d9895de"
+checksum = "bd472f3cef66c7e67cf7cc821c8ec29b8e41bd46528d7bc3ed626980140285f8"
 dependencies = [
  "brotli",
  "flate2",
@@ -1129,20 +1112,20 @@ dependencies = [
 
 [[package]]
 name = "http-constant"
-version = "23.4.1"
+version = "23.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e96da0da27e0cd46b0cd8cb84bc2a9e94dd2defd00315f51cc8e699ba7820dac"
+checksum = "e63b5056405d512171e1b9f251d4d5362fdba5df981f60059baf262ed4094a14"
 
 [[package]]
 name = "http-type"
-version = "23.4.1"
+version = "23.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e7454a91153e501de7a03b34f7256c06f0b703a35dbea3b3b6261e75d1a7f2b6"
+checksum = "0ff69f36206f8f0fb43955dcdaf9ae9a712e4ed6ae1bef4d9739954ed7f7f98a"
 dependencies = [
  "hex",
  "http-compress",
  "http-constant",
- "lombok-macros 11.2.0",
+ "lombok-macros 11.3.0",
  "serde",
  "serde-xml-rs",
  "serde_json",
@@ -1162,9 +1145,9 @@ dependencies = [
 
 [[package]]
 name = "hyperlane"
-version = "23.4.1"
+version = "23.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "56f0b037c94359b364555676f42a74ed459c70f1457867479bf4ddb4731890c9"
+checksum = "e60183935f8f6f6f4a308cae5d793bb98755c35c1ba9cd4ba2c3e691a39d143b"
 dependencies = [
  "hyperlane-core",
  "hyperlane-macros",
@@ -1172,9 +1155,9 @@ dependencies = [
 
 [[package]]
 name = "hyperlane-core"
-version = "23.4.1"
+version = "23.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "859021915be76e213f6c6db802d05923db2ee7a1e22008c8cd0d266a0ea9d033"
+checksum = "5ff0a286852b4c14908fa7665ccf8bb46fc981673cc3bb3a6e17ee78d922564d"
 dependencies = [
  "bytes",
  "futures",
@@ -1184,7 +1167,7 @@ dependencies = [
  "inventory",
  "io-uring",
  "libc",
- "lombok-macros 11.2.0",
+ "lombok-macros 11.3.0",
  "quinn",
  "regex",
  "rustls",
@@ -1196,9 +1179,9 @@ dependencies = [
 
 [[package]]
 name = "hyperlane-macros"
-version = "23.4.1"
+version = "23.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e06dc2b449fcbcd6ad425e177619ec5ebe18068513dc4685c5dda1e7b6cc63a2"
+checksum = "e36e78baa4c67a67d343c260fbc1877164d7ec7d8140b90adc00c40c932953e2"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1207,7 +1190,7 @@ dependencies = [
 
 [[package]]
 name = "hyperlane-quick-start"
-version = "24.1.3"
+version = "24.1.4"
 dependencies = [
  "chrono",
  "color-output",
@@ -1220,7 +1203,7 @@ dependencies = [
  "hyperlane_plugin",
  "instrument-level",
  "log",
- "lombok-macros 11.2.0",
+ "lombok-macros 11.3.0",
  "num_cpus",
  "sea-orm",
  "serde",
@@ -1240,7 +1223,7 @@ checksum = "e5480b89b70d89bc6d07bea700bf052bb00bea5e9175468a775128e174dfd614"
 
 [[package]]
 name = "hyperlane_application"
-version = "24.1.3"
+version = "24.1.4"
 dependencies = [
  "chrono",
  "hyperlane",
@@ -1250,7 +1233,7 @@ dependencies = [
  "hyperlane_resources",
  "instrument-level",
  "log",
- "lombok-macros 11.2.0",
+ "lombok-macros 11.3.0",
  "serde",
  "serde_with",
  "tracing",
@@ -1260,14 +1243,14 @@ dependencies = [
 
 [[package]]
 name = "hyperlane_bootstrap"
-version = "24.1.3"
+version = "24.1.4"
 dependencies = [
  "hyperlane",
  "hyperlane_application",
  "hyperlane_config",
  "hyperlane_plugin",
  "log",
- "lombok-macros 11.2.0",
+ "lombok-macros 11.3.0",
  "num_cpus",
  "redis",
  "sea-orm",
@@ -1277,7 +1260,7 @@ dependencies = [
 
 [[package]]
 name = "hyperlane_config"
-version = "24.1.3"
+version = "24.1.4"
 dependencies = [
  "hyperlane",
  "instrument-level",
@@ -1288,7 +1271,7 @@ dependencies = [
 
 [[package]]
 name = "hyperlane_plugin"
-version = "24.1.3"
+version = "24.1.4"
 dependencies = [
  "color-output",
  "dotenvy",
@@ -1298,7 +1281,7 @@ dependencies = [
  "hyperlane_resources",
  "instrument-level",
  "log",
- "lombok-macros 11.2.0",
+ "lombok-macros 11.3.0",
  "redis",
  "sea-orm",
  "serde",
@@ -1310,7 +1293,7 @@ dependencies = [
 
 [[package]]
 name = "hyperlane_resources"
-version = "24.1.3"
+version = "24.1.4"
 
 [[package]]
 name = "iana-time-zone"
@@ -1471,9 +1454,9 @@ dependencies = [
 
 [[package]]
 name = "instrument-level"
-version = "11.2.0"
+version = "11.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a25fadf3ea1f1adcc81ee6011d5d78685ac984b40d5c1c8434620310ab4cc8fa"
+checksum = "b4cbb0d4b7c1d7aef723e41918c35218a5cffa1fe145f3f04174579eddd68ccf"
 
 [[package]]
 name = "inventory"
@@ -1753,9 +1736,9 @@ dependencies = [
 
 [[package]]
 name = "lombok-macros"
-version = "11.2.0"
+version = "11.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3fcfcbbadd9928db824554a844f679a97ff1bb2778144e14594e4d807b294066"
+checksum = "cfcf2928e97827dff7cbcc644a007a0f655d54a25e2707ec37196f9302989fe2"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1791,9 +1774,9 @@ dependencies = [
 
 [[package]]
 name = "memchr"
-version = "2.8.3"
+version = "2.8.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
+checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
 
 [[package]]
 name = "memoffset"
@@ -1802,16 +1785,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "488016bfae457b036d996092f6cb448677611ce4449e970ceaf42695203f218a"
 dependencies = [
  "autocfg",
-]
-
-[[package]]
-name = "miniz_oxide"
-version = "0.9.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b63fbc4a50860e98e7b2aa7804ded1db5cbc3aff9193adaff57a6931bf7c4b4c"
-dependencies = [
- "adler2",
- "simd-adler32",
 ]
 
 [[package]]
@@ -2259,9 +2232,9 @@ dependencies = [
 
 [[package]]
 name = "redis"
-version = "1.8.3"
+version = "1.8.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c85db9332bbc47e826283f0a6058d747c478ed2278976279cefd22154d541b98"
+checksum = "ece4ecb6aedca8e106b6c9adde031be35d31e0e8573cc90c4370e4709a2e715f"
 dependencies = [
  "arcstr",
  "combine",
@@ -2366,9 +2339,9 @@ dependencies = [
 
 [[package]]
 name = "rustc-hash"
-version = "2.1.3"
+version = "2.1.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6b1e7f9a428571be2dc5bc0505c13fb6bf936822b894ec87abf8a08a4e51742d"
+checksum = "ca420ddf5554e546a707e0ecb8bd311d505ee00b40982a7064b8bdc48aa59336"
 
 [[package]]
 name = "rustc_version"
@@ -2631,9 +2604,9 @@ dependencies = [
 
 [[package]]
 name = "serde_json"
-version = "1.0.154"
+version = "1.0.156"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
+checksum = "5ff6772e1658675ee7446b4443a9723add91340a1081c4e31432767c910f7cc3"
 dependencies = [
  "itoa",
  "memchr",
@@ -2747,19 +2720,13 @@ checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
 
 [[package]]
 name = "signal-hook-registry"
-version = "1.4.8"
+version = "1.4.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c4db69cba1110affc0e9f7bcd48bbf87b3f4fc7c61fc9155afd4c469eb3d6c1b"
+checksum = "e8688983a5d291cd2220e0f2823aa7b29a2c221ae7066b5815408ea3a3808a34"
 dependencies = [
  "errno",
  "libc",
 ]
-
-[[package]]
-name = "simd-adler32"
-version = "0.3.10"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3a219298ac11a56ea9a6d2120044824d6f01aeb034955e7af7bc16858527deea"
 
 [[package]]
 name = "slab"
@@ -3053,9 +3020,9 @@ dependencies = [
 
 [[package]]
 name = "system-time"
-version = "11.2.0"
+version = "11.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f4c7ca6b7bf25d5e5d233ae2c0b64cd3fa2acc66ec4d05357101378d0a4a6bd6"
+checksum = "9bdb06eb4d43b2ec014ae53286ed4ae0556d6f09055317fe9557e59b12a048b9"
 
 [[package]]
 name = "tempfile"
