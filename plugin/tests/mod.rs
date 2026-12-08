@@ -1,274 +1,126 @@
-use {
-    hyperlane_plugin::{
-        database::{
-            AutoCreationConfig, AutoCreationResult, ConnectionCache, DatabaseSchema,
-            PluginAutoCreationConfig, PluginType, TableSchema,
-        },
-        logger::*,
-    },
-    std::{collections::HashSet, str::FromStr, time::Duration},
+mod database;
+mod env;
+mod logger;
+mod mysql;
+mod postgresql;
+mod process;
+mod redis;
+mod shutdown;
+
+use super::{
+    common::*, database::*, env::*, logger::*, mysql::*, postgresql::*, process::*, redis::*,
+    shutdown::*, *,
 };
 
-fn try_table(name: &str, dependencies: Vec<&str>) -> TableSchema {
-    TableSchema::new(
-        dependencies
-            .iter()
-            .map(|dep: &&str| String::from(*dep))
-            .collect(),
-        name.to_string(),
-        format!("CREATE TABLE {name} (id INT);"),
-    )
+use std::{
+    any::Any,
+    collections::HashSet,
+    env::{args, current_dir, current_exe, remove_var, set_current_dir, set_var, var},
+    fs::{create_dir_all, read_dir, read_to_string, write},
+    io::{self, BufRead, Read, Write},
+    net::{self, SocketAddr},
+    panic::catch_unwind,
+    path::{Path, PathBuf},
+    process::{Command, Output},
+    str::FromStr,
+    sync::{
+        Mutex, MutexGuard,
+        atomic::{AtomicBool, Ordering},
+    },
+    thread,
+    time::Duration,
+};
+
+use ::redis::Connection;
+use hyperlane::tokio::{
+    sync::{self, RwLock, RwLockReadGuard, RwLockWriteGuard},
+    time::sleep,
+};
+use log::{Level, LevelFilter, Log, Metadata, Record, set_max_level};
+use tempfile::TempDir;
+
+static ENV_LOADED: AtomicBool = AtomicBool::new(false);
+static LOGGER_INIT_LOCK: Mutex<()> = Mutex::new(());
+static LOGGER_INITIALIZED: AtomicBool = AtomicBool::new(false);
+static ENV_ASYNC_LOCK: OnceLock<sync::RwLock<()>> = OnceLock::new();
+static REDIS_LIVE_LISTENER: OnceLock<Mutex<Option<net::TcpListener>>> = OnceLock::new();
+static REDIS_AUTH_LISTENER: OnceLock<Mutex<Option<net::TcpListener>>> = OnceLock::new();
+static REDIS_HANG_LISTENER: OnceLock<Mutex<Option<net::TcpListener>>> = OnceLock::new();
+
+fn env_async_lock() -> &'static sync::RwLock<()> {
+    ENV_ASYNC_LOCK.get_or_init(|| sync::RwLock::new(()))
 }
 
-fn try_names(tables: Vec<&TableSchema>) -> Vec<String> {
-    tables
-        .iter()
-        .map(|table: &&TableSchema| table.get_name().clone())
-        .collect()
+fn free_closed_port() -> u16 {
+    let listener: net::TcpListener = net::TcpListener::bind("127.0.0.1:0").expect("bind");
+    listener.local_addr().expect("addr").port()
 }
 
-#[test]
-fn test_ordered_tables_puts_ready_tables_first() {
-    let schema: DatabaseSchema = DatabaseSchema::default()
-        .add_table(try_table("users", vec![]))
-        .add_table(try_table("sessions", vec!["users"]));
-    let names: Vec<String> = try_names(schema.ordered_tables());
-    assert_eq!(names, vec![String::from("users"), String::from("sessions")]);
-}
-
-#[test]
-fn test_ordered_tables_orders_by_dependency_not_declaration() {
-    let schema: DatabaseSchema = DatabaseSchema::default()
-        .add_table(try_table("sessions", vec!["users"]))
-        .add_table(try_table("users", vec![]));
-    let names: Vec<String> = try_names(schema.ordered_tables());
-    let users_at: usize = names
-        .iter()
-        .position(|name: &String| name.as_str() == "users")
-        .expect("users present");
-    let sessions_at: usize = names
-        .iter()
-        .position(|name: &String| name.as_str() == "sessions")
-        .expect("sessions present");
-    assert!(
-        users_at < sessions_at,
-        "dependency must be created first: {names:?}"
+fn ensure_global_env_loaded() {
+    if ENV_LOADED.load(Ordering::SeqCst) {
+        return;
+    }
+    let temp: TempDir = TempDir::new().expect("temp dir");
+    let env_rel: &str = if cfg!(debug_assertions) {
+        "resources/env/dev"
+    } else {
+        "resources/env/release"
+    };
+    let env_dir: PathBuf = temp.path().join(env_rel);
+    create_dir_all(&env_dir).expect("create env dir");
+    let closed_port: u16 = free_closed_port();
+    let live_listener: net::TcpListener = net::TcpListener::bind("127.0.0.1:0").expect("bind live");
+    let live_port: u16 = live_listener.local_addr().expect("live addr").port();
+    let auth_listener: net::TcpListener = net::TcpListener::bind("127.0.0.1:0").expect("bind auth");
+    let auth_port: u16 = auth_listener.local_addr().expect("auth addr").port();
+    let hang_listener: net::TcpListener = net::TcpListener::bind("127.0.0.1:0").expect("bind hang");
+    let hang_port: u16 = hang_listener.local_addr().expect("hang addr").port();
+    let _: Result<(), Mutex<Option<net::TcpListener>>> =
+        REDIS_LIVE_LISTENER.set(Mutex::new(Some(live_listener)));
+    let _: Result<(), Mutex<Option<net::TcpListener>>> =
+        REDIS_AUTH_LISTENER.set(Mutex::new(Some(auth_listener)));
+    let _: Result<(), Mutex<Option<net::TcpListener>>> =
+        REDIS_HANG_LISTENER.set(Mutex::new(Some(hang_listener)));
+    let gpt_url: &str = "api.example.com";
+    let env_text: String = format!(
+        "DB_CONNECTION_TIMEOUT_MILLIS=200\n\
+DB_RETRY_INTERVAL_MILLIS=50\n\
+GPT_API_URL={gpt_url}\n\
+GPT_MODEL=gpt-test\n\
+MYSQL='[{{\"name\":\"mysql_default\",\"host\":\"127.0.0.1\",\"port\":{closed_port},\"database\":\"app_mysql\",\"username\":\"u1\",\"password\":\"p1\"}}]'\n\
+POSTGRESQL='[{{\"name\":\"postgres_default\",\"host\":\"127.0.0.1\",\"port\":{closed_port},\"database\":\"app_pg\",\"username\":\"u2\",\"password\":\"p2\"}}]'\n\
+REDIS='[{{\"name\":\"redis_default\",\"host\":\"127.0.0.1\",\"port\":{closed_port},\"username\":\"\",\"password\":\"p3\"}},{{\"name\":\"redis_live\",\"host\":\"127.0.0.1\",\"port\":{live_port},\"username\":\"\",\"password\":\"p3\"}},{{\"name\":\"redis_auth\",\"host\":\"127.0.0.1\",\"port\":{auth_port},\"username\":\"\",\"password\":\"p3\"}},{{\"name\":\"redis_hang\",\"host\":\"127.0.0.1\",\"port\":{hang_port},\"username\":\"\",\"password\":\"p3\"}},{{\"name\":\"redis_bad_url\",\"host\":\"bad host name\",\"port\":6379,\"username\":\"\",\"password\":\"p3\"}}]'\n\
+SERVER_PORT=8080\n\
+SERVER_HOST=127.0.0.1\n\
+SERVER_BUFFER=8192\n\
+SERVER_LOG_SIZE=1024\n\
+SERVER_LOG_DIR=./tmp_logs\n\
+SERVER_INNER_PRINT=true\n\
+SERVER_INNER_LOG=false\n\
+SERVER_NODELAY=true\n\
+SERVER_TTI=120\n\
+SERVER_PID_FILE_PATH=./tmp.pid\n\
+SERVER_REQUEST_HTTP_READ_TIMEOUT_MS=5000\n\
+SERVER_REQUEST_MAX_BODY_SIZE=65536\n"
     );
+    write(env_dir.join("server.env"), env_text).expect("write server.env");
+    let prev_cwd: PathBuf = current_dir().expect("cwd");
+    set_current_dir(temp.path()).expect("set cwd");
+    let res: Result<(), String> = EnvPlugin::try_load_config();
+    let _: Result<(), io::Error> = set_current_dir(&prev_cwd);
+    if !ENV_LOADED.swap(true, Ordering::SeqCst) {
+        assert!(res.is_ok(), "initial global env load failed: {res:?}");
+    }
+    unsafe {
+        set_var(ENV_KEY_DB_CONNECTION_TIMEOUT_MILLIS, "200");
+        set_var(ENV_KEY_DB_RETRY_INTERVAL_MILLIS, "50");
+    }
 }
 
-#[test]
-fn test_ordered_tables_sorts_a_transitive_chain() {
-    let schema: DatabaseSchema = DatabaseSchema::default()
-        .add_table(try_table("c", vec!["b"]))
-        .add_table(try_table("a", vec![]))
-        .add_table(try_table("b", vec!["a"]));
-    assert_eq!(
-        try_names(schema.ordered_tables()),
-        vec![String::from("a"), String::from("b"), String::from("c")]
-    );
-}
-
-#[test]
-fn test_ordered_tables_survives_a_dependency_cycle() {
-    let schema: DatabaseSchema = DatabaseSchema::default()
-        .add_table(try_table("a", vec!["b"]))
-        .add_table(try_table("b", vec!["a"]));
-    let names: Vec<String> = try_names(schema.ordered_tables());
-    assert_eq!(names.len(), 2, "a cycle must still return every table");
-    let unique: HashSet<&String> = names.iter().collect();
-    assert_eq!(unique.len(), 2, "no table may be emitted twice: {names:?}");
-}
-
-#[test]
-fn test_ordered_tables_appends_tables_with_unknown_dependency() {
-    let schema: DatabaseSchema =
-        DatabaseSchema::default().add_table(try_table("a", vec!["missing_table"]));
-    assert_eq!(try_names(schema.ordered_tables()), vec![String::from("a")]);
-}
-
-#[test]
-fn test_ordered_tables_of_empty_schema_is_empty() {
-    assert!(DatabaseSchema::default().ordered_tables().is_empty());
-}
-
-#[test]
-fn test_ordered_tables_returns_each_table_once() {
-    let schema: DatabaseSchema = DatabaseSchema::default()
-        .add_table(try_table("a", vec![]))
-        .add_table(try_table("b", vec![]))
-        .add_table(try_table("c", vec![]));
-    let names: Vec<String> = try_names(schema.ordered_tables());
-    assert_eq!(names.len(), 3);
-    let unique: HashSet<&String> = names.iter().collect();
-    assert_eq!(unique.len(), 3, "duplicates in {names:?}");
-}
-
-#[test]
-fn test_has_changes_is_false_for_an_untouched_result() {
-    assert!(!AutoCreationResult::default().has_changes());
-}
-
-#[test]
-fn test_has_changes_is_true_when_database_created() {
-    let mut result: AutoCreationResult = AutoCreationResult::default();
-    result.set_database_created(true);
-    assert!(result.has_changes());
-}
-
-#[test]
-fn test_has_changes_is_false_for_errors_only() {
-    let mut result: AutoCreationResult = AutoCreationResult::default();
-    result.set_errors(vec![String::from("permission denied")]);
-    assert!(!result.has_changes());
-    assert!(result.has_errors());
-}
-
-#[test]
-fn test_has_errors_is_false_when_no_errors() {
-    assert!(!AutoCreationResult::default().has_errors());
-}
-
-#[test]
-fn test_is_plugin_enabled_accepts_known_names() {
-    assert!(
-        AutoCreationConfig::for_plugin("MySQL").is_plugin_enabled(),
-        "MySQL must be enabled"
-    );
-    assert!(
-        AutoCreationConfig::for_plugin("PostgreSQL").is_plugin_enabled(),
-        "PostgreSQL must be enabled"
-    );
-    assert!(
-        AutoCreationConfig::for_plugin("Redis").is_plugin_enabled(),
-        "Redis must be enabled"
-    );
-}
-
-#[test]
-fn test_is_plugin_enabled_rejects_unknown_name() {
-    assert!(!AutoCreationConfig::for_plugin("mongodb").is_plugin_enabled());
-    assert!(!AutoCreationConfig::for_plugin("").is_plugin_enabled());
-    assert!(!AutoCreationConfig::for_plugin("mysql").is_plugin_enabled());
-}
-
-#[test]
-fn test_for_plugin_keeps_the_plugin_name() {
-    let config: PluginAutoCreationConfig = AutoCreationConfig::for_plugin("Redis");
-    assert_eq!(config.get_plugin_name().as_str(), "Redis");
-}
-
-#[test]
-fn test_plugin_type_from_str_is_case_sensitive() {
-    assert_eq!(
-        PluginType::from_str("PostgreSQL").expect("exact name parses"),
-        PluginType::PostgreSQL
-    );
-    assert!(PluginType::from_str("postgresql").is_err());
-    assert!(PluginType::from_str("POSTGRESQL").is_err());
-}
-
-#[test]
-fn test_plugin_type_parses_all_display_names() {
-    assert_eq!(
-        PluginType::from_str("MySQL").expect("mysql parses"),
-        PluginType::MySQL
-    );
-    assert_eq!(
-        PluginType::from_str("PostgreSQL").expect("postgresql parses"),
-        PluginType::PostgreSQL
-    );
-    assert_eq!(
-        PluginType::from_str("Redis").expect("redis parses"),
-        PluginType::Redis
-    );
-}
-
-#[test]
-fn test_auto_creation_config_is_constructible() {
-    let config: PluginAutoCreationConfig = AutoCreationConfig::for_plugin("MySQL");
-    assert!(
-        config.is_plugin_enabled(),
-        "the built config must be usable"
-    );
-    assert_eq!(
-        AutoCreationConfig::for_plugin("Redis")
-            .get_plugin_name()
-            .as_str(),
-        "Redis"
-    );
-}
-
-#[test]
-fn test_file_logger_zero_limit_is_disable() {
-    let logger: FileLogger = FileLogger::new("./logs", 0);
-    assert!(logger.is_disable());
-    assert!(!logger.is_enable());
-}
-
-#[test]
-fn test_file_logger_non_zero_limit_is_enable() {
-    let logger: FileLogger = FileLogger::new("./logs", 1024);
-    assert!(logger.is_enable());
-    assert!(!logger.is_disable());
-}
-
-#[test]
-fn test_file_logger_new_keeps_path_and_limit() {
-    let logger: FileLogger = FileLogger::new("/var/log/app", 2048);
-    assert_eq!(logger.get_path().as_str(), "/var/log/app");
-    assert_eq!(logger.get_limit_file_size(), 2048);
-    assert_eq!(logger.get_trace_dir().as_str(), "trace");
-    assert_eq!(logger.get_error_dir().as_str(), "error");
-}
-
-#[test]
-fn test_file_logger_default_uses_default_dir() {
-    assert_eq!(FileLogger::default().get_path().as_str(), "./logs");
-}
-
-#[test]
-fn test_common_log_prefixes_and_terminates_each_line() {
-    let logged: String = common_log("first\nsecond");
-    let lines: Vec<&str> = logged.lines().collect();
-    assert_eq!(lines.len(), 2);
-    assert!(lines[0].ends_with(" first"));
-    assert!(lines[1].ends_with(" second"));
-    assert!(logged.ends_with('\n'), "every line must be terminated");
-}
-
-#[test]
-fn test_common_log_of_empty_is_empty() {
-    assert!(common_log("").is_empty());
-}
-
-#[test]
-fn test_log_handler_matches_common_log() {
-    assert_eq!(log_handler("payload"), common_log("payload"));
-}
-
-#[test]
-fn test_fresh_connection_cache_is_not_expired() {
-    let cache: ConnectionCache<String> = ConnectionCache::new(Err(String::from("refused")));
-    assert!(!cache.is_expired(Duration::from_secs(60)));
-    assert!(!cache.should_retry(Duration::from_secs(60)));
-}
-
-#[test]
-fn test_expired_failure_is_retryable() {
-    let cache: ConnectionCache<String> = ConnectionCache::new(Err(String::from("refused")));
-    assert!(cache.is_expired(Duration::from_nanos(0)));
-    assert!(cache.should_retry(Duration::from_nanos(0)));
-}
-
-#[test]
-fn test_cached_success_is_never_retryable() {
-    let cache: ConnectionCache<String> = ConnectionCache::new(Ok(String::from("connected")));
-    assert!(!cache.should_retry(Duration::from_nanos(0)));
-    assert_eq!(
-        cache
-            .try_get_result()
-            .clone()
-            .expect("the cached success must be readable"),
-        String::from("connected")
-    );
+async fn read_env_guard() -> RwLockReadGuard<'static, ()> {
+    if !ENV_LOADED.load(Ordering::SeqCst) {
+        let _write: RwLockWriteGuard<'_, ()> = env_async_lock().write().await;
+        ensure_global_env_loaded();
+    }
+    env_async_lock().read().await
 }

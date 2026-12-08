@@ -15,6 +15,10 @@ pub mod service;
 pub mod utils;
 pub mod view;
 
+#[cfg(test)]
+#[path = "tests/mod.rs"]
+mod tests;
+
 use {
     chrono::Utc,
     hyperlane::*,

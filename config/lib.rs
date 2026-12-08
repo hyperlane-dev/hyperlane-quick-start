@@ -6,3 +6,7 @@
 
 pub mod application;
 pub mod framework;
+
+#[cfg(test)]
+#[path = "tests/mod.rs"]
+mod tests;

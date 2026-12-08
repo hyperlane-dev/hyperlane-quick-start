@@ -14,6 +14,10 @@ pub mod process;
 pub mod redis;
 pub mod shutdown;
 
+#[cfg(test)]
+#[path = "tests/mod.rs"]
+mod tests;
+
 use common::*;
 
 use std::{
