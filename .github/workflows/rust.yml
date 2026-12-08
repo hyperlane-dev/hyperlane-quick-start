@@ -103,12 +103,12 @@ jobs:
         uses: actions/cache@v3
         with:
           path: ~/.cargo/bin/crate
-          key: crate-cli-11.3.0-${{ runner.os }}
+          key: crate-cli-11.4.0-${{ runner.os }}
       - name: Install crate-cli
         if: steps.cache_crate_cli.outputs.cache-hit != 'true'
         run: |
           for i in 1 2 3 4 5 6 7 8; do
-            if cargo install crate-cli --locked; then
+            if cargo install --force crate-cli --locked; then
               break
             fi
             echo "Retrying..."
@@ -118,12 +118,12 @@ jobs:
         uses: actions/cache@v3
         with:
           path: ~/.cargo/bin/hyperlane
-          key: hyperlane-cli-23.5.0-${{ runner.os }}
+          key: hyperlane-cli-23.6.0-${{ runner.os }}
       - name: Install hyperlane-cli
         if: steps.cache_hyperlane_cli.outputs.cache-hit != 'true'
         run: |
           for i in 1 2 3 4 5 6 7 8; do
-            if cargo install hyperlane-cli --locked; then
+            if cargo install --force hyperlane-cli --locked; then
               break
             fi
             echo "Retrying..."
@@ -247,12 +247,12 @@ jobs:
         uses: actions/cache@v3
         with:
           path: ~/.cargo/bin/crate
-          key: crate-cli-11.3.0-${{ runner.os }}
+          key: crate-cli-11.4.0-${{ runner.os }}
       - name: Install crate-cli
         if: steps.cache_crate_cli.outputs.cache-hit != 'true'
         run: |
           for i in 1 2 3 4 5 6 7 8; do
-            if cargo install crate-cli --locked; then
+            if cargo install --force crate-cli --locked; then
               break
             fi
             echo "Retrying..."
@@ -262,12 +262,12 @@ jobs:
         uses: actions/cache@v3
         with:
           path: ~/.cargo/bin/hyperlane
-          key: hyperlane-cli-23.5.0-${{ runner.os }}
+          key: hyperlane-cli-23.6.0-${{ runner.os }}
       - name: Install hyperlane-cli
         if: steps.cache_hyperlane_cli.outputs.cache-hit != 'true'
         run: |
           for i in 1 2 3 4 5 6 7 8; do
-            if cargo install hyperlane-cli --locked; then
+            if cargo install --force hyperlane-cli --locked; then
               break
             fi
             echo "Retrying..."

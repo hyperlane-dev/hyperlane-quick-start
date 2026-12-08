@@ -1,6 +1,6 @@
 [package]
 name = "hyperlane_plugin"
-version = "24.1.4"
+version = "24.1.5"
 autotests = false
 readme = "README.md"
 edition = "2024"
