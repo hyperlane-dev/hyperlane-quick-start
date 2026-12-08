@@ -166,8 +166,6 @@ cargo check --release --workspace --all-features
 docker compose config -q
 ```
 
-- Layered boundaries, engineering rules, Docker/musl invariants, and release governance live in [`AGENTS.md`](./AGENTS.md).
-- Project-specific agent workflows live in [`.agents/skills/hyperlane-quick-start/SKILL.md`](./.agents/skills/hyperlane-quick-start/SKILL.md).
 - Framework API reference: [`docs.rs/hyperlane`](https://docs.rs/hyperlane/latest/hyperlane/).
 
 ## License
@@ -176,7 +174,7 @@ This project is licensed under the MIT License. See the [LICENSE](./LICENSE) fil
 
 ## Contributing
 
-Contributions are welcome! Follow the standards in [`AGENTS.md`](./AGENTS.md) and open an issue or pull request.
+Contributions are welcome! Open an issue or pull request at [`hyperlane-dev/hyperlane-quick-start/pulls`](https://github.com/hyperlane-dev/hyperlane-quick-start/pulls).
 
 ## Contact
 
