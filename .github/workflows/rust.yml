@@ -17,6 +17,7 @@ jobs:
       tag: ${{ steps.read.outputs.tag }}
       package_name: ${{ steps.read.outputs.package_name }}
       branch_name: ${{ steps.read.outputs.branch_name }}
+      artifact_branch: ${{ steps.read.outputs.artifact_branch }}
     steps:
       - name: checkout
         uses: actions/checkout@v4
@@ -52,10 +53,12 @@ jobs:
           else
             TAG="v$VERSION-$BRANCH_NAME"
           fi
+          SAFE_BRANCH_NAME="${BRANCH_NAME//\//-}"
           echo "version=$VERSION" >> $GITHUB_OUTPUT
           echo "tag=$TAG" >> $GITHUB_OUTPUT
           echo "package_name=$PACKAGE_NAME" >> $GITHUB_OUTPUT
           echo "branch_name=$BRANCH_NAME" >> $GITHUB_OUTPUT
+          echo "artifact_branch=$SAFE_BRANCH_NAME" >> $GITHUB_OUTPUT
 
   sync_workspace_version:
     permissions:
@@ -402,7 +405,7 @@ jobs:
       - name: upload static binary
         uses: actions/upload-artifact@v4
         with:
-          name: hyperlane-quick-start-${{ needs.setup.outputs.version }}-${{ needs.setup.outputs.branch_name }}
+          name: hyperlane-quick-start-${{ needs.setup.outputs.version }}-${{ needs.setup.outputs.artifact_branch }}
           path: dist/hyperlane-quick-start
           if-no-files-found: error
           retention-days: 30
@@ -589,7 +592,7 @@ jobs:
       - name: download static binary
         uses: actions/download-artifact@v4
         with:
-          name: hyperlane-quick-start-${{ needs.setup.outputs.version }}-${{ needs.setup.outputs.branch_name }}
+          name: hyperlane-quick-start-${{ needs.setup.outputs.version }}-${{ needs.setup.outputs.artifact_branch }}
           path: dist
       - name: create or update release
         id: release
