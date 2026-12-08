@@ -1,6 +1,7 @@
 [package]
 name = "hyperlane_bootstrap"
-version = "24.1.5"
+version = "24.1.6"
+autotests = false
 readme = "README.md"
 edition = "2024"
 authors = ["root@devhub.vip"]
@@ -36,3 +37,7 @@ tracing = { workspace = true }
 num_cpus = { workspace = true }
 hyperlane = { workspace = true }
 lombok-macros = { workspace = true }
+
+[dev-dependencies]
+
+tempfile = { workspace = true }

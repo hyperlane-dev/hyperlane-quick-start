@@ -8,6 +8,10 @@ pub mod application;
 pub mod common;
 pub mod framework;
 
+#[cfg(test)]
+#[path = "tests/mod.rs"]
+mod tests;
+
 use common::*;
 
 use std::sync::Arc;

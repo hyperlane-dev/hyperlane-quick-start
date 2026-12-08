@@ -70,14 +70,13 @@ pub(crate) fn get_file_dir_name() -> String {
 /// - `String` - The full path to appropriate log file.
 pub(crate) fn get_log_path(system_dir: &str, base_path: &str, limit_file_size: &usize) -> String {
     let mut combined_path: String = base_path.trim_end_matches(ROOT_PATH).to_string();
-    if !system_dir.starts_with(ROOT_PATH) {
+    let trimmed_dir: &str = system_dir
+        .trim_start_matches(ROOT_PATH)
+        .trim_end_matches(ROOT_PATH);
+    if !trimmed_dir.is_empty() {
         combined_path.push_str(ROOT_PATH);
+        combined_path.push_str(trimmed_dir);
     }
-    combined_path.push_str(
-        system_dir
-            .trim_start_matches(ROOT_PATH)
-            .trim_end_matches(ROOT_PATH),
-    );
     combined_path.push_str(&get_file_dir_name());
     let idx: usize = get_second_element_from_filename(&combined_path);
     let mut combined_path_clone: String = combined_path.clone();

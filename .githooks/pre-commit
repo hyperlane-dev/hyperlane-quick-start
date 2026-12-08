@@ -3,6 +3,33 @@ set -euo pipefail
 
 export PYTHONDONTWRITEBYTECODE=1
 REPO_ROOT="$(git rev-parse --show-toplevel)"
+for extra_bin in "$HOME/.cargo/bin" "$HOME/.local/bin"; do
+    case ":$PATH:" in
+        *":$extra_bin:"*) ;;
+        *) export PATH="$PATH:$extra_bin" ;;
+    esac
+done
+
+if [[ ! -f "$REPO_ROOT/Cargo.toml" ]]; then
+    exit 0
+fi
+
+STAGED_ANY="$(git -C "$REPO_ROOT" diff --cached --name-only --diff-filter=ACMR || true)"
+if [[ -z "$STAGED_ANY" ]]; then
+    exit 0
+fi
+
+cd "$REPO_ROOT"
+
+if ! command -v crate >/dev/null 2>&1; then
+    echo "pre-commit (.githooks/hyperlane-quick-start): 'crate' (crate-cli) not found on PATH. Install with: cargo install --force crate-cli" >&2
+    exit 1
+fi
+
+if ! command -v hyperlane >/dev/null 2>&1; then
+    echo "pre-commit (.githooks/hyperlane-quick-start): 'hyperlane' (hyperlane-cli) not found on PATH. Install with: cargo install --force hyperlane-cli" >&2
+    exit 1
+fi
 
 python3 - "$REPO_ROOT" <<'PY'
 import os
@@ -12,8 +39,14 @@ import sys
 from pathlib import Path
 
 repo = Path(sys.argv[1]).resolve()
-if not (repo / "Cargo.toml").is_file():
-    sys.exit(0)
+crate_bin = shutil.which("crate")
+hyperlane_bin = shutil.which("hyperlane")
+if crate_bin is None or hyperlane_bin is None:
+    print(
+        "pre-commit (.githooks/hyperlane-quick-start): 'crate' or 'hyperlane' not found on PATH",
+        file=sys.stderr,
+    )
+    sys.exit(1)
 
 
 def git_nul(*args: str) -> set[str]:
@@ -26,36 +59,17 @@ def git_nul(*args: str) -> set[str]:
     return {os.fsdecode(part) for part in out.split(b"\0") if part}
 
 
-staged = git_nul("diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z")
-if not staged:
-    sys.exit(0)
-
 pre_dirty = git_nul("diff", "--name-only", "-z")
 
-env = dict(os.environ)
-extra_bins = [str(Path.home() / ".cargo" / "bin"), str(Path.home() / ".local" / "bin")]
-path_parts = [p for p in env.get("PATH", "").split(os.pathsep) if p]
-for bin_dir in reversed(extra_bins):
-    if bin_dir not in path_parts:
-        path_parts.insert(0, bin_dir)
-env["PATH"] = os.pathsep.join(path_parts)
-
-for cmd_name, install_hint in (
-    ("crate", "cargo install crate-cli"),
-    ("hyperlane", "cargo install hyperlane-cli"),
-):
-    binary = shutil.which(cmd_name, path=env["PATH"])
-    if binary is None:
-        print(
-            f"pre-commit (.githooks/hyperlane-quick-start): '{cmd_name}' not found on PATH. "
-            f"Install with: {install_hint}",
-            file=sys.stderr,
-        )
-        sys.exit(1)
-    print(f"pre-commit (.githooks/hyperlane-quick-start): running {cmd_name} fmt ...", flush=True)
-    result = subprocess.run([binary, "fmt"], cwd=str(repo), env=env)
-    if result.returncode != 0:
-        sys.exit(result.returncode)
+print(
+    "pre-commit (.githooks/hyperlane-quick-start): running crate fmt + hyperlane fmt (double-pass) ...",
+    flush=True,
+)
+for _ in range(2):
+    for binary in (crate_bin, hyperlane_bin):
+        result = subprocess.run([binary, "fmt"], cwd=str(repo))
+        if result.returncode != 0:
+            sys.exit(result.returncode)
 
 post_dirty = git_nul("diff", "--name-only", "-z")
 to_stage = sorted(
@@ -74,16 +88,35 @@ if to_stage:
     for path in to_stage:
         print(f"  + {path}", flush=True)
 else:
-    print("pre-commit (.githooks/hyperlane-quick-start): all files already formatted", flush=True)
+    print(
+        "pre-commit (.githooks/hyperlane-quick-start): all files already formatted",
+        flush=True,
+    )
 PY
 
 if [[ "${GLOBAL_PRE_COMMIT_ACTIVE:-0}" != "1" ]]; then
-    SCRIPTS_DIR="$HOME/.agents/skills/rust-standards/scripts"
-    DEP_CHECK="$HOME/.git-hooks/dep_order_check.py"
+    SCRIPTS_DIR=""
+    for candidate in \
+        "$HOME/.agents/skills/rust-standards/scripts" \
+        "$HOME/.hermes/skills/rust-standards/scripts"; do
+        if [[ -d "$candidate" ]]; then
+            SCRIPTS_DIR="$candidate"
+            break
+        fi
+    done
+    DEP_CHECK=""
+    for candidate in \
+        "$HOME/.git-hooks/dep_order_check.py" \
+        "$HOME/.agents/skills/rust-standards/references/hooks/dep_order_check.py"; do
+        if [[ -f "$candidate" ]]; then
+            DEP_CHECK="$candidate"
+            break
+        fi
+    done
     STAGED_RS_TOML=$(git -C "$REPO_ROOT" diff --cached --name-only --diff-filter=ACMR -- \
         ':(exclude)target/*' ':(exclude)*.lock' | grep -E '\.(rs|toml)$' || true)
-    if [[ -n "$STAGED_RS_TOML" && -d "$SCRIPTS_DIR" ]]; then
-        if printf '%s\n' "$STAGED_RS_TOML" | grep -q '\.toml$' && [[ -f "$DEP_CHECK" ]]; then
+    if [[ -n "$STAGED_RS_TOML" && -n "$SCRIPTS_DIR" ]]; then
+        if printf '%s\n' "$STAGED_RS_TOML" | grep -q '\.toml$' && [[ -n "$DEP_CHECK" ]]; then
             python3 "$DEP_CHECK" "$REPO_ROOT" "$SCRIPTS_DIR"
         fi
         if [[ -f "$SCRIPTS_DIR/staged_file_gate.py" ]]; then
@@ -91,3 +124,40 @@ if [[ "${GLOBAL_PRE_COMMIT_ACTIVE:-0}" != "1" ]]; then
         fi
     fi
 fi
+
+echo "pre-commit (.githooks/hyperlane-quick-start): [ci check] verifying formatting ..."
+crate fmt --check
+hyperlane fmt --check
+cargo fmt --all -- --check
+
+echo "pre-commit (.githooks/hyperlane-quick-start): [ci clippy] running clippy (-D warnings) ..."
+cargo clippy --workspace --all-features --all-targets -- -D warnings
+
+echo "pre-commit (.githooks/hyperlane-quick-start): [ci tests] running workspace tests ..."
+cargo test --workspace --all-features
+
+if git rev-parse --verify origin/master >/dev/null 2>&1; then
+    BASE_REF="origin/master"
+elif git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+    BASE_REF="HEAD~1"
+else
+    BASE_REF="HEAD"
+fi
+
+echo "pre-commit (.githooks/hyperlane-quick-start): [ci coverage] enforcing full and incremental line/branch coverage (base: $BASE_REF) ..."
+COV_TARGET_ARGS=()
+if [[ -n "${CARGO_TARGET_DIR:-}" ]]; then
+    COV_TARGET_ARGS+=(--target-dir "$CARGO_TARGET_DIR")
+fi
+crate coverage \
+    --profile coverage \
+    --line-threshold 78 \
+    --branch-threshold 58 \
+    --inc-line-threshold 90 \
+    --inc-branch-threshold 70 \
+    --base-ref "$BASE_REF" \
+    ${COV_TARGET_ARGS[@]+"${COV_TARGET_ARGS[@]}"} \
+    --show-missed
+
+echo "pre-commit (.githooks/hyperlane-quick-start): [ci build] checking release workspace build ..."
+cargo check --release --workspace --all-features

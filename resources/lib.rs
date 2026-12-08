@@ -8,3 +8,7 @@ pub mod docker;
 pub mod env;
 pub mod sql;
 pub mod templates;
+
+#[cfg(test)]
+#[path = "tests/mod.rs"]
+mod tests;
