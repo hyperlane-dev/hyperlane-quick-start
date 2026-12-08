@@ -40,11 +40,6 @@ cargo clippy -p hyperlane_resources --all-features --all-targets -- -D warnings
 cargo test -p hyperlane_resources --all-features
 ```
 
-## Documentation & Governance
-
-- Update this `README.md` alongside any environment file, Dockerfile, or Compose layout change per [`../AGENTS.md`](../AGENTS.md).
-- Project standards and release workflows live in [`../.agents/skills/hyperlane-quick-start/SKILL.md`](../.agents/skills/hyperlane-quick-start/SKILL.md).
-
 ## License
 
 This project is licensed under the MIT License. See the [LICENSE](./LICENSE) file for details.

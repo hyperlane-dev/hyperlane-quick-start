@@ -41,11 +41,6 @@ cargo clippy -p hyperlane_plugin --all-features --all-targets -- -D warnings
 cargo test -p hyperlane_plugin --all-features
 ```
 
-## Documentation & Governance
-
-- Update this `README.md` alongside any infrastructure adapter or `GetOrInit` contract change per [`../AGENTS.md`](../AGENTS.md).
-- Project standards and release workflows live in [`../.agents/skills/hyperlane-quick-start/SKILL.md`](../.agents/skills/hyperlane-quick-start/SKILL.md).
-
 ## License
 
 This project is licensed under the MIT License. See the [LICENSE](./LICENSE) file for details.
