@@ -10,7 +10,7 @@ checksum = "df3ca8d1551af9c10613a1d38022524dc2ea76206f87b36e9d273bbe8e3e8d05"
 dependencies = [
  "cfg-if",
  "const-random",
- "getrandom 0.4.3",
+ "getrandom 0.4.4",
  "once_cell",
  "version_check",
  "zerocopy",
@@ -345,18 +345,18 @@ dependencies = [
 
 [[package]]
 name = "block-buffer"
-version = "0.12.1"
+version = "0.12.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
+checksum = "b0f73270c90b44a606fe795a9343b4dcdde2ba004e100a2657480afc6c70dfd7"
 dependencies = [
  "hybrid-array",
 ]
 
 [[package]]
 name = "borsh"
-version = "1.8.1"
+version = "1.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "553c5d846a6ba5150c65e3b1b8ec073bcf1abc20f9b7220de384a4443ea4e20a"
+checksum = "8a1f4a482976d8fcdf7c3077aace5d52caadd1a736cd79dbceeb339a934c6706"
 dependencies = [
  "borsh-derive",
  "bytes",
@@ -365,9 +365,9 @@ dependencies = [
 
 [[package]]
 name = "borsh-derive"
-version = "1.8.1"
+version = "1.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "12cdfe656708a01f89b451a7d36466e6fe6c414de0aa18fc54f864f6f9ca9f56"
+checksum = "b1a69e8200f49ed7aa75b19107fae0a78aaf87356cb2383f959e4933a22f44c5"
 dependencies = [
  "once_cell",
  "proc-macro-crate",
@@ -479,19 +479,19 @@ checksum = "0c9ea0ac24bc397ab3c98583a3c9ba74fa56b09a4449bbe172b9b1ddb016027a"
 
 [[package]]
 name = "color-output"
-version = "11.3.0"
+version = "11.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b1a971638e7625999223fb50f621b1d6370cb266edf18bede516b87061daa6c0"
+checksum = "589936430ff962bcc243fe9a55fae671e72994f928e3fe2d73a13a54906cc110"
 dependencies = [
- "lombok-macros 11.3.0",
+ "lombok-macros 11.4.0",
  "system-time",
 ]
 
 [[package]]
 name = "combine"
-version = "4.6.9"
+version = "4.6.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4356eba6976435498d05a311ee9fc486da3bc81c200d3f0d7dd9703b41913f92"
+checksum = "4975c25ba6a0c525b83d1595ce81a38c8fdfe494c9d54a16d4b5509c57f8dc22"
 dependencies = [
  "bytes",
  "memchr",
@@ -512,7 +512,7 @@ version = "0.1.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d66bb491e9fc48cb3fed9d57df886880a751d540d645ebc86b6d9d35b8fa8457"
 dependencies = [
- "getrandom 0.4.3",
+ "getrandom 0.4.4",
  "tiny-keccak",
 ]
 
@@ -972,14 +972,14 @@ dependencies = [
 
 [[package]]
 name = "getrandom"
-version = "0.4.3"
+version = "0.4.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "300e883d756b2e4ec94e02791f39b04b522276138852cfc41d9fb7e904106099"
+checksum = "5f75376cdd048a779756122d303fbc591883b726d51683b0d6f681990d188f3f"
 dependencies = [
  "cfg-if",
  "js-sys",
  "libc",
- "r-efi 6.0.0",
+ "r-efi 7.2.0",
  "rand_core 0.10.1",
  "wasm-bindgen",
 ]
@@ -1101,9 +1101,9 @@ dependencies = [
 
 [[package]]
 name = "http-compress"
-version = "23.5.0"
+version = "23.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bd472f3cef66c7e67cf7cc821c8ec29b8e41bd46528d7bc3ed626980140285f8"
+checksum = "87ffef1459d50f3f498ca248336fedccca1429953e7277e9d4ddcea3a3f0368e"
 dependencies = [
  "brotli",
  "flate2",
@@ -1112,20 +1112,20 @@ dependencies = [
 
 [[package]]
 name = "http-constant"
-version = "23.5.0"
+version = "23.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e63b5056405d512171e1b9f251d4d5362fdba5df981f60059baf262ed4094a14"
+checksum = "4893d92884444efd9e65a76aacd5ce8316d9188d57eb71813dc783417ffb3a40"
 
 [[package]]
 name = "http-type"
-version = "23.5.0"
+version = "23.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0ff69f36206f8f0fb43955dcdaf9ae9a712e4ed6ae1bef4d9739954ed7f7f98a"
+checksum = "44541dcaab5b296c9d67332b975c5bcbf9e8d701004db2b6b3d0a6dfe3e118e4"
 dependencies = [
  "hex",
  "http-compress",
  "http-constant",
- "lombok-macros 11.3.0",
+ "lombok-macros 11.4.0",
  "serde",
  "serde-xml-rs",
  "serde_json",
@@ -1145,9 +1145,9 @@ dependencies = [
 
 [[package]]
 name = "hyperlane"
-version = "23.5.0"
+version = "23.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e60183935f8f6f6f4a308cae5d793bb98755c35c1ba9cd4ba2c3e691a39d143b"
+checksum = "376967f019bee4dd74ca9c31702c2d80410713740dc6d87e038db732042332a5"
 dependencies = [
  "hyperlane-core",
  "hyperlane-macros",
@@ -1155,9 +1155,9 @@ dependencies = [
 
 [[package]]
 name = "hyperlane-core"
-version = "23.5.0"
+version = "23.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5ff0a286852b4c14908fa7665ccf8bb46fc981673cc3bb3a6e17ee78d922564d"
+checksum = "f805ca4c3127bee39e81a1ecfaa9876e0e1c6a63f9a302329c04277ca948642e"
 dependencies = [
  "bytes",
  "futures",
@@ -1167,7 +1167,7 @@ dependencies = [
  "inventory",
  "io-uring",
  "libc",
- "lombok-macros 11.3.0",
+ "lombok-macros 11.4.0",
  "quinn",
  "regex",
  "rustls",
@@ -1179,9 +1179,9 @@ dependencies = [
 
 [[package]]
 name = "hyperlane-macros"
-version = "23.5.0"
+version = "23.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e36e78baa4c67a67d343c260fbc1877164d7ec7d8140b90adc00c40c932953e2"
+checksum = "1ea534cea796bb6d71ed880d2adae95b706e4254170fda0357d0b8b5824c2a33"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1190,7 +1190,7 @@ dependencies = [
 
 [[package]]
 name = "hyperlane-quick-start"
-version = "24.1.4"
+version = "24.1.5"
 dependencies = [
  "chrono",
  "color-output",
@@ -1203,7 +1203,7 @@ dependencies = [
  "hyperlane_plugin",
  "instrument-level",
  "log",
- "lombok-macros 11.3.0",
+ "lombok-macros 11.4.0",
  "num_cpus",
  "sea-orm",
  "serde",
@@ -1223,7 +1223,7 @@ checksum = "e5480b89b70d89bc6d07bea700bf052bb00bea5e9175468a775128e174dfd614"
 
 [[package]]
 name = "hyperlane_application"
-version = "24.1.4"
+version = "24.1.5"
 dependencies = [
  "chrono",
  "hyperlane",
@@ -1233,7 +1233,7 @@ dependencies = [
  "hyperlane_resources",
  "instrument-level",
  "log",
- "lombok-macros 11.3.0",
+ "lombok-macros 11.4.0",
  "serde",
  "serde_with",
  "tracing",
@@ -1243,14 +1243,14 @@ dependencies = [
 
 [[package]]
 name = "hyperlane_bootstrap"
-version = "24.1.4"
+version = "24.1.5"
 dependencies = [
  "hyperlane",
  "hyperlane_application",
  "hyperlane_config",
  "hyperlane_plugin",
  "log",
- "lombok-macros 11.3.0",
+ "lombok-macros 11.4.0",
  "num_cpus",
  "redis",
  "sea-orm",
@@ -1260,7 +1260,7 @@ dependencies = [
 
 [[package]]
 name = "hyperlane_config"
-version = "24.1.4"
+version = "24.1.5"
 dependencies = [
  "hyperlane",
  "instrument-level",
@@ -1271,7 +1271,7 @@ dependencies = [
 
 [[package]]
 name = "hyperlane_plugin"
-version = "24.1.4"
+version = "24.1.5"
 dependencies = [
  "color-output",
  "dotenvy",
@@ -1281,7 +1281,7 @@ dependencies = [
  "hyperlane_resources",
  "instrument-level",
  "log",
- "lombok-macros 11.3.0",
+ "lombok-macros 11.4.0",
  "redis",
  "sea-orm",
  "serde",
@@ -1293,7 +1293,7 @@ dependencies = [
 
 [[package]]
 name = "hyperlane_resources"
-version = "24.1.4"
+version = "24.1.5"
 
 [[package]]
 name = "iana-time-zone"
@@ -1454,9 +1454,9 @@ dependencies = [
 
 [[package]]
 name = "instrument-level"
-version = "11.3.0"
+version = "11.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b4cbb0d4b7c1d7aef723e41918c35218a5cffa1fe145f3f04174579eddd68ccf"
+checksum = "dd569803e593c62ef450d8b5f4d522a51a24a62158920e87a33cfda82a763dd1"
 
 [[package]]
 name = "inventory"
@@ -1736,9 +1736,9 @@ dependencies = [
 
 [[package]]
 name = "lombok-macros"
-version = "11.3.0"
+version = "11.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cfcf2928e97827dff7cbcc644a007a0f655d54a25e2707ec37196f9302989fe2"
+checksum = "3873223f001c5b1ee4a623fccce18705a3275fdeb8aef328ddde473c68e28077"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -2095,7 +2095,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0e750cca55fe4f0439a15d0bb529da9651e79993e8e72c61a899a36d462befbe"
 dependencies = [
  "bytes",
- "getrandom 0.4.3",
+ "getrandom 0.4.4",
  "lru-slab",
  "rand 0.10.4",
  "rand_pcg",
@@ -2141,9 +2141,9 @@ checksum = "69cdb34c158ceb288df11e18b4bd39de994f6657d83847bdffdbd7f346754b0f"
 
 [[package]]
 name = "r-efi"
-version = "6.0.0"
+version = "7.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
+checksum = "985ede7b27e96936c369ba18787c9178af0ef38d130792fc88e936242a7071c4"
 
 [[package]]
 name = "rand"
@@ -2173,7 +2173,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8f6fa277c67e6ea590466f04c3fe82cb509f0864fe470643e5570de9514a9b11"
 dependencies = [
  "chacha20",
- "getrandom 0.4.3",
+ "getrandom 0.4.4",
  "rand_core 0.10.1",
 ]
 
@@ -2604,9 +2604,9 @@ dependencies = [
 
 [[package]]
 name = "serde_json"
-version = "1.0.156"
+version = "1.0.157"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5ff6772e1658675ee7446b4443a9723add91340a1081c4e31432767c910f7cc3"
+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
 dependencies = [
  "itoa",
  "memchr",
@@ -3020,9 +3020,9 @@ dependencies = [
 
 [[package]]
 name = "system-time"
-version = "11.3.0"
+version = "11.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9bdb06eb4d43b2ec014ae53286ed4ae0556d6f09055317fe9557e59b12a048b9"
+checksum = "6a7c7b998c549cf3c9a5a13774f3c28dcfb3f1c2f7f9b97ae546a7cbbbccaa4e"
 
 [[package]]
 name = "tempfile"
@@ -3031,7 +3031,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.4.3",
+ "getrandom 0.4.4",
  "once_cell",
  "rustix",
  "windows-sys 0.61.2",
@@ -3332,7 +3332,7 @@ version = "1.29.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64"
 dependencies = [
- "getrandom 0.4.3",
+ "getrandom 0.4.4",
  "js-sys",
  "serde_core",
  "wasm-bindgen",
