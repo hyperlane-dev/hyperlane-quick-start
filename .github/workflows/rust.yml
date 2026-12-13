@@ -7,6 +7,7 @@ on:
     branches: [master]
 
 env:
+  CARGO_INCREMENTAL: '0'
   CARGO_TERM_COLOR: always
 
 jobs:
@@ -29,7 +30,7 @@ jobs:
           toolchain: stable
           components: rustfmt, clippy
       - name: cache dependencies
-        uses: actions/cache@v3
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: |
             ~/.cargo/registry
@@ -78,7 +79,7 @@ jobs:
           components: rustfmt, clippy
       - name: restore toml-cli
         id: cache_toml_cli
-        uses: actions/cache@v3
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ~/.cargo/bin/toml
           key: toml-cli-${{ runner.os }}
@@ -437,7 +438,7 @@ jobs:
           ref: ${{ github.ref }}
       - name: restore toml-cli
         if: steps.check_branch.outputs.skip == 'false'
-        uses: actions/cache@v3
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ~/.cargo/bin/toml
           key: toml-cli-${{ runner.os }}

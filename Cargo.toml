@@ -1,6 +1,6 @@
 [package]
 name = "hyperlane-quick-start"
-version = "24.1.6"
+version = "24.1.7"
 readme = "README.md"
 edition = "2024"
 authors = ["root@devhub.vip"]
@@ -25,11 +25,11 @@ resolver = "3"
 members = ["application", "bootstrap", "config", "plugin", "resources"]
 
 [workspace.dependencies]
-hyperlane_config = { path = "config", version = "24.1.6" }
-hyperlane_plugin = { path = "plugin", version = "24.1.6" }
-hyperlane_bootstrap = { path = "bootstrap", version = "24.1.6" }
-hyperlane_resources = { path = "resources", version = "24.1.6" }
-hyperlane_application = { path = "application", version = "24.1.6" }
+hyperlane_config = { path = "config", version = "24.1.7" }
+hyperlane_plugin = { path = "plugin", version = "24.1.7" }
+hyperlane_bootstrap = { path = "bootstrap", version = "24.1.7" }
+hyperlane_resources = { path = "resources", version = "24.1.7" }
+hyperlane_application = { path = "application", version = "24.1.7" }
 
 log = "0.4.35"
 redis = "1.8.2"
@@ -40,11 +40,11 @@ dotenvy = "0.15.7"
 tracing = "0.1.44"
 num_cpus = "1.17.0"
 tempfile = "3.27.0"
-hyperlane = "23.6.0"
+hyperlane = "23.6.1"
 serde_with = "3.25.0"
 serde_yaml = "0.9.34"
-color-output = "11.4.0"
-lombok-macros = "11.4.0"
+color-output = "11.4.1"
+lombok-macros = "11.4.1"
 file-operation = "10.3.0"
 hyperlane-time = "0.7.46"
 server-manager = "10.3.0"
@@ -83,27 +83,52 @@ hyperlane_bootstrap = { path = "bootstrap" }
 hyperlane_application = { path = "application" }
 
 [profile.dev]
-incremental = true
-opt-level = 0
 lto = false
-panic = "unwind"
 debug = false
-codegen-units = 16
-strip = "none"
+opt-level = 0
+panic = "unwind"
+codegen-units = 1
+strip = "debuginfo"
+incremental = false
+debug-assertions = true
 
 [profile.release]
-incremental = false
-opt-level = 3
-lto = "off"
-panic = "unwind"
+lto = true
 debug = false
-codegen-units = 16
+opt-level = 3
+panic = "unwind"
+codegen-units = 1
 strip = "debuginfo"
+incremental = false
+debug-assertions = false
 
 [profile.coverage]
-inherits = "dev"
-opt-level = 1
 lto = false
-codegen-units = 16
 debug = false
+opt-level = 0
 strip = "none"
+panic = "unwind"
+inherits = "dev"
+incremental = false
+codegen-units = 16
+debug-assertions = false
+
+[profile.test]
+lto = false
+debug = false
+opt-level = 0
+panic = "unwind"
+codegen-units = 1
+strip = "debuginfo"
+incremental = false
+debug-assertions = false
+
+[profile.bench]
+lto = true
+debug = false
+opt-level = 3
+panic = "unwind"
+codegen-units = 1
+strip = "debuginfo"
+incremental = false
+debug-assertions = false
