@@ -22,6 +22,45 @@ impl Default for FileLogger {
 }
 
 impl FileLogger {
+    /// Formats log data with timestamp for each line.
+    ///
+    /// # Arguments
+    ///
+    /// - `T` - The data to be logged.
+    ///
+    /// # Returns
+    ///
+    /// - `String` - The formatted log string with timestamps.
+    #[inline(always)]
+    pub fn common_log<T>(data: T) -> String
+    where
+        T: AsRef<str>,
+    {
+        let mut log_string: String = String::new();
+        for line in data.as_ref().lines() {
+            let line_string: String = format!("{} {}{}", SystemClock::time(), line, BR);
+            log_string.push_str(&line_string);
+        }
+        log_string
+    }
+
+    /// Handles log data formatting by delegating to [`FileLogger::common_log`].
+    ///
+    /// # Arguments
+    ///
+    /// - `T` - The data to be logged.
+    ///
+    /// # Returns
+    ///
+    /// - `String` - The formatted log string.
+    #[inline(always)]
+    pub fn log_handler<T>(log_data: T) -> String
+    where
+        T: AsRef<str>,
+    {
+        Self::common_log(log_data)
+    }
+
     /// Creates new FileLogger configuration with specified parameters.
     ///
     /// # Arguments

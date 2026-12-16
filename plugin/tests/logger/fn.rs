@@ -30,7 +30,7 @@ fn test_file_logger_default_uses_default_dir() {
 
 #[test]
 fn test_common_log_prefixes_and_terminates_each_line() {
-    let logged: String = common_log("first\nsecond");
+    let logged: String = FileLogger::common_log("first\nsecond");
     let lines: Vec<&str> = logged.lines().collect();
     assert_eq!(lines.len(), 2);
     assert!(lines[0].ends_with(" first"));
@@ -40,12 +40,15 @@ fn test_common_log_prefixes_and_terminates_each_line() {
 
 #[test]
 fn test_common_log_of_empty_is_empty() {
-    assert!(common_log("").is_empty());
+    assert!(FileLogger::common_log("").is_empty());
 }
 
 #[test]
 fn test_log_handler_matches_common_log() {
-    assert_eq!(log_handler("payload"), common_log("payload"));
+    assert_eq!(
+        FileLogger::log_handler("payload"),
+        FileLogger::common_log("payload")
+    );
 }
 
 #[test]
@@ -53,20 +56,20 @@ fn test_file_logger_writes_all_levels_rotates_and_skips_when_disabled() {
     let temp_dir: TempDir = TempDir::new().expect("temp dir");
     let base: String = temp_dir.path().to_string_lossy().to_string();
     let disabled: FileLogger = FileLogger::new(&base, 0);
-    disabled.trace("skip", log_handler);
-    disabled.debug("skip", log_handler);
-    disabled.info("skip", log_handler);
-    disabled.warn("skip", log_handler);
-    disabled.error("skip", log_handler);
+    disabled.trace("skip", FileLogger::log_handler);
+    disabled.debug("skip", FileLogger::log_handler);
+    disabled.info("skip", FileLogger::log_handler);
+    disabled.warn("skip", FileLogger::log_handler);
+    disabled.error("skip", FileLogger::log_handler);
     let entries_before: usize = read_dir(temp_dir.path()).expect("read dir").count();
     assert_eq!(entries_before, 0);
     let active: FileLogger = FileLogger::new(&base, 16);
-    active.trace("trace-entry-1234567890", log_handler);
-    active.trace("trace-rotated-entry", log_handler);
-    active.debug("debug-entry", log_handler);
-    active.info("info-entry", log_handler);
-    active.warn("warn-entry", log_handler);
-    active.error("error-entry", log_handler);
+    active.trace("trace-entry-1234567890", FileLogger::log_handler);
+    active.trace("trace-rotated-entry", FileLogger::log_handler);
+    active.debug("debug-entry", FileLogger::log_handler);
+    active.info("info-entry", FileLogger::log_handler);
+    active.warn("warn-entry", FileLogger::log_handler);
+    active.error("error-entry", FileLogger::log_handler);
     let trace_dir: PathBuf = temp_dir.path().join("trace");
     assert!(trace_dir.is_dir());
     let mut date_dirs: Vec<PathBuf> = Vec::new();
@@ -92,9 +95,9 @@ fn test_file_logger_writes_all_levels_rotates_and_skips_when_disabled() {
     .expect("write idx 7");
     let mut slashed: FileLogger = FileLogger::new(format!("{base}/"), 16);
     slashed.set_trace_dir(String::from("/trace/"));
-    slashed.trace("after-idx-7-rotation", log_handler);
+    slashed.trace("after-idx-7-rotation", FileLogger::log_handler);
     slashed.set_debug_dir(String::new());
-    slashed.debug("root-dir-entry", log_handler);
+    slashed.debug("root-dir-entry", FileLogger::log_handler);
     let mut has_idx_8: bool = false;
     for entry in read_dir(date_dir).expect("read rotated dir").flatten() {
         if entry.file_name().to_string_lossy().contains(".8.log") {

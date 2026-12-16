@@ -151,7 +151,7 @@ impl DatabaseConnectionPlugin for RedisPlugin {
                 return Err(error_msg);
             }
         };
-        Ok(arc_rwlock(connection))
+        Ok(ArcRwLockFactory::arc_rwlock(connection))
     }
 
     /// Retrieves an existing cached Redis connection or creates a new one for the specified instance.
