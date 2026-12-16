@@ -38,7 +38,7 @@ impl Log for Logger {
         if !self.enabled(record.metadata()) {
             return;
         }
-        let now_time: String = time();
+        let now_time: String = SystemClock::time();
         let level: Level = record.level();
         let args: &Arguments<'_> = record.args();
         let file: Option<&str> = record.file();
@@ -147,7 +147,7 @@ impl Logger {
     where
         T: AsRef<str>,
     {
-        Self::read().trace(data, log_handler);
+        Self::read().trace(data, FileLogger::log_handler);
     }
 
     /// Logs a debug-level message to the file logger.
@@ -160,7 +160,7 @@ impl Logger {
     where
         T: AsRef<str>,
     {
-        Self::read().debug(data, log_handler);
+        Self::read().debug(data, FileLogger::log_handler);
     }
 
     /// Logs an info-level message to the file logger.
@@ -173,7 +173,7 @@ impl Logger {
     where
         T: AsRef<str>,
     {
-        Self::read().info(data, log_handler);
+        Self::read().info(data, FileLogger::log_handler);
     }
 
     /// Logs a warning-level message to the file logger.
@@ -186,7 +186,7 @@ impl Logger {
     where
         T: AsRef<str>,
     {
-        Self::read().warn(data, log_handler);
+        Self::read().warn(data, FileLogger::log_handler);
     }
 
     /// Logs an error-level message to the file logger.
@@ -199,6 +199,6 @@ impl Logger {
     where
         T: AsRef<str>,
     {
-        Self::read().error(data, log_handler);
+        Self::read().error(data, FileLogger::log_handler);
     }
 }

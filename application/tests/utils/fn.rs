@@ -9,8 +9,8 @@ async fn test_get_request_and_response_json_replace_body_with_length() {
     let mut response: Response = Response::default();
     response.set_body(b"123456");
     ctx.set_response(response);
-    let req_json: String = get_request_json(&ctx).await;
-    let res_json: String = get_response_json(&ctx).await;
+    let req_json: String = JsonUtil::get_request_json(&ctx).await;
+    let res_json: String = JsonUtil::get_response_json(&ctx).await;
     assert!(req_json.contains("[49,49]") || req_json.contains("11"));
     assert!(res_json.contains("[54]") || res_json.contains("6"));
     assert_eq!(ctx.get_request().get_body().as_slice(), b"hello-world");
@@ -26,10 +26,11 @@ async fn test_try_send_body_hook_http_and_send_body_hook() {
     let mut stream: Stream = Stream::new(client_tcp, RequestConfig::default(), false);
     let mut ctx: Context = Context::default();
     ctx.get_mut_response().set_body(b"payload-a");
-    let first_res: Result<(), ResponseError> = try_send_body_hook(&mut stream, &mut ctx).await;
+    let first_res: Result<(), ResponseError> =
+        SendHookUtil::try_send_body_hook(&mut stream, &mut ctx).await;
     assert!(first_res.is_ok());
     ctx.get_mut_response().set_body(b"-b");
-    send_body_hook(&mut stream, &mut ctx).await;
+    SendHookUtil::send_body_hook(&mut stream, &mut ctx).await;
     drop(stream);
     let mut received: Vec<u8> = Vec::new();
     let _read: usize = server_tcp
@@ -51,7 +52,8 @@ async fn test_try_send_body_hook_websocket_frames() {
         .get_mut_headers()
         .insert(UPGRADE.to_string(), VecDeque::from([WEBSOCKET.to_string()]));
     ctx.get_mut_response().set_body(b"ws-msg");
-    let res: Result<(), ResponseError> = try_send_body_hook(&mut stream, &mut ctx).await;
+    let res: Result<(), ResponseError> =
+        SendHookUtil::try_send_body_hook(&mut stream, &mut ctx).await;
     assert!(res.is_ok());
     drop(stream);
     let mut received: Vec<u8> = Vec::new();
@@ -78,7 +80,10 @@ async fn test_try_send_body_hook_marks_stream_closed_on_error() {
     ctx.get_mut_response().set_body(large_body);
     let mut failed: bool = false;
     for _ in 0..8 {
-        if try_send_body_hook(&mut stream, &mut ctx).await.is_err() {
+        if SendHookUtil::try_send_body_hook(&mut stream, &mut ctx)
+            .await
+            .is_err()
+        {
             failed = true;
             break;
         }

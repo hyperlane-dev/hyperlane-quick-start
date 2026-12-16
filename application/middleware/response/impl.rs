@@ -68,8 +68,8 @@ impl ServerHook for LogMiddleware {
     /// - `Status` - Always returns continue after logging.
     #[instrument_trace]
     async fn handle(self, _: &mut Stream, ctx: &mut Context) -> Status {
-        let request_json: String = get_request_json(ctx).await;
-        let response_json: String = get_response_json(ctx).await;
+        let request_json: String = JsonUtil::get_request_json(ctx).await;
+        let response_json: String = JsonUtil::get_response_json(ctx).await;
         info!("{request_json}");
         info!("{response_json}");
         Status::Continue

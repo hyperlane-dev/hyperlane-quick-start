@@ -39,7 +39,7 @@ pub(crate) fn get_file_name(idx: usize) -> String {
     format!(
         "{}{}{}{}{}{}",
         ROOT_PATH,
-        date(),
+        SystemClock::date(),
         POINT,
         idx,
         POINT,
@@ -54,7 +54,7 @@ pub(crate) fn get_file_name(idx: usize) -> String {
 /// - `String` - The directory name based on current date.
 #[inline(always)]
 pub(crate) fn get_file_dir_name() -> String {
-    format!("{}{}", ROOT_PATH, date())
+    format!("{}{}", ROOT_PATH, SystemClock::date())
 }
 
 /// Constructs appropriate log file path considering size limits.
@@ -87,37 +87,4 @@ pub(crate) fn get_log_path(system_dir: &str, base_path: &str, limit_file_size: &
     }
     combined_path_clone.push_str(&get_file_name(idx + 1));
     combined_path_clone
-}
-
-/// Formats log data with timestamp for each line.
-///
-/// # Arguments
-///
-/// - `T` - The data to be logged.
-///
-/// # Returns
-///
-/// - `String` - The formatted log string with timestamps.
-#[inline(always)]
-pub fn common_log<T: AsRef<str>>(data: T) -> String {
-    let mut log_string: String = String::new();
-    for line in data.as_ref().lines() {
-        let line_string: String = format!("{} {}{}", time(), line, BR);
-        log_string.push_str(&line_string);
-    }
-    log_string
-}
-
-/// Handles log data formatting by delegating to common_log.
-///
-/// # Arguments
-///
-/// - `T` - The data to be logged.
-///
-/// # Returns
-///
-/// - `String` - The formatted log string.
-#[inline(always)]
-pub fn log_handler<T: AsRef<str>>(log_data: T) -> String {
-    common_log(log_data)
 }

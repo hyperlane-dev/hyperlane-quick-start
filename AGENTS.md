@@ -51,6 +51,7 @@ Keep human-facing `README.md` files strictly free of AI/agent governance per `~/
 
 ### Mandatory Pre-Merge Gate Sequence
 
-1. **Formatting**: Run `crate fmt` and `hyperlane fmt` twice, then pass `crate fmt --check`, `hyperlane fmt --check`, and `cargo fmt --all -- --check`.
-2. **Static Analysis, Tests & Coverage**: Pass `cargo clippy --workspace --all-features --all-targets -- -D warnings`, `cargo test --workspace --all-features`, `cargo check --release --workspace --all-features`, `crate coverage --profile coverage --line-threshold 78 --branch-threshold 58 --inc-line-threshold 90 --inc-branch-threshold 70 --base-ref origin/master --show-missed`, plus `~/.agents/skills/rust-standards` and `~/.agents/skills/unit-testing-standards` gates.
-3. **Version Bump & PR Delivery**: Bump root `[package].version`, `[workspace.dependencies]` pins, and member `Cargo.toml` versions together, validate Compose/Docker changes when touched, and deliver via PR per `~/.agents/skills/git-standards`.
+1. **README & Benchmark Freshness**: Before every commit, update all root and sub-package `README.md` code examples to the latest syntax, keep content current, and re-run release benchmarks to refresh any published performance figures.
+2. **Formatting**: Run `crate fmt` and `hyperlane fmt` twice, then pass `crate fmt --check`, `hyperlane fmt --check`, and `cargo fmt --all -- --check`.
+3. **Static Analysis, Tests & Coverage**: Pass `cargo clippy --workspace --all-features --all-targets -- -D warnings`, `cargo test --workspace --all-features`, `cargo check --release --workspace --all-features`, `crate coverage --profile coverage --line-threshold 78 --branch-threshold 58 --inc-line-threshold 90 --inc-branch-threshold 70 --base-ref origin/master --show-missed`, plus `~/.agents/skills/rust-standards` and `~/.agents/skills/unit-testing-standards` gates.
+4. **Version Bump & PR Delivery**: Bump root `[package].version`, `[workspace.dependencies]` pins, and member `Cargo.toml` versions together, validate Compose/Docker changes when touched, and deliver via PR per `~/.agents/skills/git-standards`.
