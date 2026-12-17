@@ -1193,7 +1193,7 @@ dependencies = [
 
 [[package]]
 name = "hyperlane-quick-start"
-version = "25.0.0"
+version = "25.0.1"
 dependencies = [
  "chrono",
  "color-output",
@@ -1226,7 +1226,7 @@ checksum = "e5480b89b70d89bc6d07bea700bf052bb00bea5e9175468a775128e174dfd614"
 
 [[package]]
 name = "hyperlane_application"
-version = "25.0.0"
+version = "25.0.1"
 dependencies = [
  "chrono",
  "hyperlane",
@@ -1246,7 +1246,7 @@ dependencies = [
 
 [[package]]
 name = "hyperlane_bootstrap"
-version = "25.0.0"
+version = "25.0.1"
 dependencies = [
  "hyperlane",
  "hyperlane_application",
@@ -1264,7 +1264,7 @@ dependencies = [
 
 [[package]]
 name = "hyperlane_config"
-version = "25.0.0"
+version = "25.0.1"
 dependencies = [
  "hyperlane",
  "instrument-level",
@@ -1275,7 +1275,7 @@ dependencies = [
 
 [[package]]
 name = "hyperlane_plugin"
-version = "25.0.0"
+version = "25.0.1"
 dependencies = [
  "color-output",
  "dotenvy",
@@ -1297,7 +1297,7 @@ dependencies = [
 
 [[package]]
 name = "hyperlane_resources"
-version = "25.0.0"
+version = "25.0.1"
 
 [[package]]
 name = "iana-time-zone"

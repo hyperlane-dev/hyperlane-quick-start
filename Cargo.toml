@@ -1,6 +1,6 @@
 [package]
 name = "hyperlane-quick-start"
-version = "25.0.0"
+version = "25.0.1"
 readme = "README.md"
 edition = "2024"
 authors = ["root@devhub.vip"]
@@ -32,11 +32,11 @@ resolver = "3"
 members = ["application", "bootstrap", "config", "plugin", "resources"]
 
 [workspace.dependencies]
-hyperlane_config = { path = "config", version = "25.0.0" }
-hyperlane_plugin = { path = "plugin", version = "25.0.0" }
-hyperlane_bootstrap = { path = "bootstrap", version = "25.0.0" }
-hyperlane_resources = { path = "resources", version = "25.0.0" }
-hyperlane_application = { path = "application", version = "25.0.0" }
+hyperlane_config = { path = "config", version = "25.0.1" }
+hyperlane_plugin = { path = "plugin", version = "25.0.1" }
+hyperlane_bootstrap = { path = "bootstrap", version = "25.0.1" }
+hyperlane_resources = { path = "resources", version = "25.0.1" }
+hyperlane_application = { path = "application", version = "25.0.1" }
 
 log = "0.4.35"
 redis = "1.8.5"

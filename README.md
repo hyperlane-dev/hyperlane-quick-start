@@ -48,15 +48,17 @@ docker compose up -d
 Open `http://127.0.0.1:65002`. The executable entry point wires all bootstrap stages cleanly:
 
 ```rust
-use hyperlane_bootstrap::{
-    application::{db::DbBootstrap, env::EnvBootstrap, logger::LoggerBootstrap},
-    common::{BootstrapAsyncInit, BootstrapSyncInit},
-    framework::{runtime::RuntimeBootstrap, server::ServerBootstrap},
-};
-use hyperlane_plugin::{
-    common::GetOrInit,
-    env::{EnvConfig, EnvPlugin},
-    process::ProcessPlugin,
+use {
+    hyperlane_bootstrap::{
+        application::{db::DbBootstrap, env::EnvBootstrap, logger::LoggerBootstrap},
+        common::{BootstrapAsyncInit, BootstrapSyncInit},
+        framework::{runtime::RuntimeBootstrap, server::ServerBootstrap},
+    },
+    hyperlane_plugin::{
+        common::GetOrInit,
+        env::{EnvConfig, EnvPlugin},
+        process::ProcessPlugin,
+    },
 };
 
 fn main() {

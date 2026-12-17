@@ -1,6 +1,6 @@
 [package]
 name = "hyperlane_application"
-version = "25.0.0"
+version = "25.0.1"
 autotests = false
 readme = "README.md"
 edition = "2024"
