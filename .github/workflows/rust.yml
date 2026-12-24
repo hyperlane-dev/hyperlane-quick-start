@@ -476,6 +476,12 @@ jobs:
                 continue 2
               fi
             done
+            EXISTING_HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" -H "User-Agent: hyperlane-quick-start" "https://crates.io/api/v1/crates/$PKG_NAME/$VERSION" || echo "000")
+            if [ "$EXISTING_HTTP_CODE" = "200" ]; then
+              echo "$PKG_NAME v$VERSION is already published on crates.io (HTTP 200), skipping upload"
+              PUBLISH_RESULT[$PKG_NAME]=true
+              continue
+            fi
             echo "Publishing $PKG_NAME v$VERSION"
             PKG_PUBLISHED=false
             for ((i=1; i<=36; i++)); do
@@ -490,13 +496,8 @@ jobs:
                 PKG_PUBLISHED=true
                 break
               fi
-              if echo "$PUBLISH_OUTPUT" | grep -q "is already published"; then
-                echo "$PKG_NAME v$VERSION is already published to crates.io"
-                PKG_PUBLISHED=true
-                break
-              fi
-              if echo "$PUBLISH_OUTPUT" | grep -q "already been uploaded"; then
-                echo "$PKG_NAME v$VERSION is already uploaded to crates.io"
+              if echo "$PUBLISH_OUTPUT" | grep -qE "already exists on|is already published|already been uploaded|is already uploaded"; then
+                echo "$PKG_NAME v$VERSION is already published on crates.io"
                 PKG_PUBLISHED=true
                 break
               fi
@@ -506,7 +507,30 @@ jobs:
                 break
               fi
               if [ "$i" -lt "36" ]; then
-                echo "Retrying..."
+                WAIT_SECS=10
+                if echo "$PUBLISH_OUTPUT" | grep -qE "429 Too Many Requests|Please try again after"; then
+                  RETRY_AFTER_RAW=$(echo "$PUBLISH_OUTPUT" | sed -nE 's/.*Please try again after ([^.]+ GMT).*/\1/p' | head -1)
+                  WAIT_SECS=65
+                  if [ -n "$RETRY_AFTER_RAW" ]; then
+                    RETRY_AFTER_EPOCH=$(date -u -d "$RETRY_AFTER_RAW" +%s 2>/dev/null || echo "")
+                    NOW_EPOCH=$(date -u +%s)
+                    if [ -n "$RETRY_AFTER_EPOCH" ]; then
+                      WAIT_SECS=$((RETRY_AFTER_EPOCH - NOW_EPOCH + 5))
+                      if [ "$WAIT_SECS" -lt 15 ]; then
+                        WAIT_SECS=15
+                      elif [ "$WAIT_SECS" -gt 660 ]; then
+                        WAIT_SECS=660
+                      fi
+                    fi
+                  fi
+                  echo "Rate limited by crates.io (retry-after: ${RETRY_AFTER_RAW:-unknown}); sleeping ${WAIT_SECS}s..."
+                elif echo "$PUBLISH_OUTPUT" | grep -q "failed to select a version for the requirement"; then
+                  WAIT_SECS=15
+                  echo "Waiting ${WAIT_SECS}s for crates.io index propagation..."
+                else
+                  echo "Retrying in ${WAIT_SECS}s..."
+                fi
+                sleep "$WAIT_SECS"
               fi
             done
             PUBLISH_RESULT[$PKG_NAME]=$PKG_PUBLISHED
