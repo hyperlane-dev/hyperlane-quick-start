@@ -1100,9 +1100,9 @@ dependencies = [
 
 [[package]]
 name = "http-compress"
-version = "24.134.0"
+version = "24.135.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "eeb5600e20f09c012ef5fd2b47d2468e6cd5d10267477819505d5a5c1a2810cb"
+checksum = "eeb4f736b20c0a7833991f58ba2456214eb8586e8fd94a5e94bbbae61e790417"
 dependencies = [
  "brotli",
  "flate2",
@@ -1112,15 +1112,15 @@ dependencies = [
 
 [[package]]
 name = "http-constant"
-version = "24.134.0"
+version = "24.135.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "76fbf471de254433ecc34abe7f075ce291dbd740daae448a6276924c51ab7b10"
+checksum = "716b33e27a51a1647ef7d1c9a59df460296927811e8374b82a6c29c2acf62799"
 
 [[package]]
 name = "http-type"
-version = "24.134.0"
+version = "24.135.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ccf104a0a831a6110a9f9c3c14ca585a9e62218cc0bda0c2490a88b5dcbd85e3"
+checksum = "44568b6c84d013054f30cef436b12f15be9c1c3459428061d86bad70c276e14d"
 dependencies = [
  "hex",
  "http-compress",
@@ -1146,9 +1146,9 @@ dependencies = [
 
 [[package]]
 name = "hyperlane"
-version = "24.134.0"
+version = "24.135.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "63d5f140573d1a2a40bb8c321f492e9b0e886449bc1ce10f99937ca2828dcc70"
+checksum = "57c10cffc0c1f27cdf4f10a40ba9737b0b98ca749ff71bad4f9edfb60eb8db89"
 dependencies = [
  "hyperlane-core",
  "hyperlane-macros",
@@ -1156,9 +1156,9 @@ dependencies = [
 
 [[package]]
 name = "hyperlane-core"
-version = "24.134.0"
+version = "24.135.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "724d8c592b18674a0e84f7e80c0b0cecafe61861d9a6fc17bb2f75796a23cfd7"
+checksum = "759eeffa7d553e475df71d7490b4105b16a005ecb3b45300e207d20515f52e38"
 dependencies = [
  "bytes",
  "futures",
@@ -1183,9 +1183,9 @@ dependencies = [
 
 [[package]]
 name = "hyperlane-macros"
-version = "24.134.0"
+version = "24.135.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "312598f9a9b0d57733ee4ff8a1e2166faee2fccfeadfa5fbcb7d47eaa231e26c"
+checksum = "59e2734f3a9af5473db6da80e390d1f2c7d7b510f678464b14901b9569a7aa42"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1194,7 +1194,7 @@ dependencies = [
 
 [[package]]
 name = "hyperlane-quick-start"
-version = "25.0.4"
+version = "25.0.5"
 dependencies = [
  "chrono",
  "color-output",
@@ -1227,7 +1227,7 @@ checksum = "e5480b89b70d89bc6d07bea700bf052bb00bea5e9175468a775128e174dfd614"
 
 [[package]]
 name = "hyperlane_application"
-version = "25.0.4"
+version = "25.0.5"
 dependencies = [
  "chrono",
  "hyperlane",
@@ -1247,7 +1247,7 @@ dependencies = [
 
 [[package]]
 name = "hyperlane_bootstrap"
-version = "25.0.4"
+version = "25.0.5"
 dependencies = [
  "hyperlane",
  "hyperlane_application",
@@ -1265,7 +1265,7 @@ dependencies = [
 
 [[package]]
 name = "hyperlane_config"
-version = "25.0.4"
+version = "25.0.5"
 dependencies = [
  "hyperlane",
  "instrument-level",
@@ -1276,7 +1276,7 @@ dependencies = [
 
 [[package]]
 name = "hyperlane_plugin"
-version = "25.0.4"
+version = "25.0.5"
 dependencies = [
  "color-output",
  "dotenvy",
@@ -1298,7 +1298,7 @@ dependencies = [
 
 [[package]]
 name = "hyperlane_resources"
-version = "25.0.4"
+version = "25.0.5"
 
 [[package]]
 name = "iana-time-zone"
